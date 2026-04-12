@@ -5,6 +5,7 @@ import styles from './styles.module.scss';
 import { toast } from 'react-toastify';
 import { toastManager } from '@zh2s/my-toast';
 import { Modal } from '@zh2s/my-modal';
+import { Tooltip, TooltipPosition } from '@/6-shared/ui/Tooltip';
 
 export const Main: FC = () => {
     const reactToastifyHandler = () => {
@@ -25,9 +26,11 @@ export const Main: FC = () => {
         <div className={styles.wr}>
             <Typography sx={{ mb: 4 }}>Main page</Typography>
 
-            <Button variant="contained" sx={{ mr: 2 }} onClick={reactToastifyHandler}>
-                React Toastify
-            </Button>
+            <Tooltip body="Вызвать уведомление React Toastify" position={TooltipPosition.TOP}>
+                <Button variant="contained" sx={{ mr: 2 }} onClick={reactToastifyHandler}>
+                    React Toastify
+                </Button>
+            </Tooltip>
 
             <Button variant="contained" sx={{ mr: 2 }} color="success" onClick={() => myToasHandler('success')}>
                 My Toast

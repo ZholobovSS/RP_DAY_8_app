@@ -1,0 +1,43 @@
+.trigger {
+    display: inline-block;
+}
+
+.tooltip {
+    position: absolute;
+    z-index: 9999;
+    max-width: 250px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #fff;
+    pointer-events: none;
+    background-color: rgb(33 33 33 / 0.92);
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+
+    &_visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.tooltip_top {
+    transform-origin: bottom center;
+}
+
+.tooltip_bottom {
+    transform-origin: top center;
+}
+
+.tooltip_left {
+    transform-origin: right center;
+}
+
+.tooltip_right {
+    transform-origin: left center;
+}
