@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback, type FC } from 'react';
 import { createPortal } from 'react-dom';
+import { useTheme } from '@/6-shared/lib/theme';
 import styles from './ConfirmDialog.module.scss';
 
 const CONFIRM_ROOT_ID = 'confirm-dialog-root';
@@ -18,6 +19,7 @@ export interface ConfirmDialogProps {
 }
 
 export const ConfirmDialog: FC<ConfirmDialogProps> = ({ title, description, isOpen, onResolve }) => {
+    const { theme } = useTheme();
     const dialogRef = useRef<HTMLDivElement>(null);
 
     // --- фокус-трап: при открытии фокусируем кнопку «Отмена» ---
@@ -63,12 +65,13 @@ export const ConfirmDialog: FC<ConfirmDialogProps> = ({ title, description, isOp
     if (!container) return null;
 
     const overlayClassName = [styles.overlay, styles.overlay_visible].join(' ');
+    const dialogClassName = [styles.dialog, styles[`dialog_${theme}`]].join(' ');
 
     return createPortal(
         <div className={overlayClassName} onClick={handleOverlayClick} role="presentation">
             <div
                 ref={dialogRef}
-                className={styles.dialog}
+                className={dialogClassName}
                 role="alertdialog"
                 aria-modal="true"
                 aria-labelledby="confirm-dialog-title"

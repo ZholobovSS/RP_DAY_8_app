@@ -9,11 +9,8 @@
     padding: 8px 12px;
     font-size: 13px;
     line-height: 1.4;
-    color: #fff;
     pointer-events: none;
-    background-color: rgb(33 33 33 / 0.92);
     border-radius: 6px;
-    box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
     opacity: 0;
     transform: scale(0.95);
     transition:
@@ -40,4 +37,17 @@
 
 .tooltip_right {
     transform-origin: left center;
+}
+
+/* ── Theme variants ── */
+.tooltip_dark {
+    color: #fff;
+    background-color: rgb(33 33 33 / 0.92);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+}
+
+.tooltip_light {
+    color: #1a1a2e;
+    background-color: rgb(255 255 255 / 0.96);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
 }

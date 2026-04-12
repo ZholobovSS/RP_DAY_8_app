@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, type FC, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useTheme } from '@/6-shared/lib/theme';
 import { TooltipPosition } from './TooltipPosition';
 import { getTooltipContainer } from './utils';
 import styles from './Tooltip.module.scss';
@@ -47,6 +48,7 @@ function calcCoords(
 }
 
 export const Tooltip: FC<IProps> = ({ position = TooltipPosition.TOP, body, children }) => {
+    const { theme } = useTheme();
     const [isVisible, setIsVisible] = useState(false);
     const [coords, setCoords] = useState({ top: 0, left: 0 });
 
@@ -77,7 +79,12 @@ export const Tooltip: FC<IProps> = ({ position = TooltipPosition.TOP, body, chil
 
     const container = getTooltipContainer();
 
-    const tooltipClassName = [styles.tooltip, isVisible && styles.tooltip_visible, styles[`tooltip_${position}`]]
+    const tooltipClassName = [
+        styles.tooltip,
+        isVisible && styles.tooltip_visible,
+        styles[`tooltip_${position}`],
+        styles[`tooltip_${theme}`],
+    ]
         .filter(Boolean)
         .join(' ');
 

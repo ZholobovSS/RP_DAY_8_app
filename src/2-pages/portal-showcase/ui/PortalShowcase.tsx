@@ -1,10 +1,13 @@
 import { useCallback, type FC } from 'react';
-import { Box, Button, Chip, Paper, Typography } from '@mui/material';
+import { Box, Button, Chip, Paper, Typography, Switch, Stack } from '@mui/material';
+import { LightMode, DarkMode } from '@mui/icons-material';
 import { toastManager } from '@zh2s/my-toast';
+import { useTheme } from '@/6-shared/lib/theme';
 import { Tooltip, TooltipPosition } from '@/6-shared/ui/Tooltip';
 import { ConfirmDialog, useConfirmDialog } from '@/6-shared/ui/ConfirmDialog';
 
 export const PortalShowcase: FC = () => {
+    const { theme, toggleTheme } = useTheme();
     const { dialogState, showConfirmDialog, handleResolve } = useConfirmDialog();
 
     const handleDelete = useCallback(async () => {
@@ -25,9 +28,55 @@ export const PortalShowcase: FC = () => {
             <Typography variant="h4" sx={{ mb: 1, fontWeight: 700 }}>
                 🌀 Portal Showcase
             </Typography>
-            <Typography variant="body2" sx={{ mb: 4, opacity: 0.6 }}>
+            <Typography variant="body2" sx={{ mb: 2, opacity: 0.6 }}>
                 Демонстрация компонентов, отрисованных через React Portal.
             </Typography>
+
+            {/* ── Переключатель темы ── */}
+            <Paper
+                elevation={2}
+                sx={{
+                    p: 2,
+                    mb: 4,
+                    borderRadius: 3,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    background:
+                        theme === 'dark'
+                            ? 'linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%)'
+                            : 'linear-gradient(135deg, #f0f0fa 0%, #e8e8f0 100%)',
+                    transition: 'background 0.3s ease',
+                }}
+            >
+                <Stack direction="row" spacing={1} alignItems="center">
+                    <LightMode
+                        sx={{
+                            fontSize: 20,
+                            color: theme === 'light' ? '#f9a825' : '#666',
+                            transition: 'color 0.3s ease',
+                        }}
+                    />
+                    <Switch
+                        checked={theme === 'dark'}
+                        onChange={toggleTheme}
+                        size="small"
+                        inputProps={{ 'aria-label': 'Переключатель темы' }}
+                    />
+                    <DarkMode
+                        sx={{
+                            fontSize: 20,
+                            color: theme === 'dark' ? '#90caf9' : '#666',
+                            transition: 'color 0.3s ease',
+                        }}
+                    />
+                    <Typography
+                        variant="body2"
+                        sx={{ ml: 1, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1 }}
+                    >
+                        {theme}
+                    </Typography>
+                </Stack>
+            </Paper>
 
             {/* ── Секция 1: Tooltip ── */}
             <Paper
