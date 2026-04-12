@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import { toastManager } from '@zh2s/my-toast';
 import { Modal } from '@zh2s/my-modal';
 import { Tooltip, TooltipPosition } from '@/6-shared/ui/Tooltip';
+import { ConfirmDialog, useConfirmDialog } from '@/6-shared/ui/ConfirmDialog';
 
 /** Максимальное кол-во записей в лог-окне */
 const MAX_LOG_ENTRIES = 20;
@@ -30,6 +31,22 @@ export const Main: FC = () => {
     const closeModalHandler = useCallback(() => {
         setIsModalOpen(false);
     }, []);
+
+    // ─── ConfirmDialog (Promise-based) ─────────────────────
+    const { dialogState, showConfirmDialog, handleResolve } = useConfirmDialog();
+
+    const handleDelete = useCallback(async () => {
+        const confirmed = await showConfirmDialog({
+            title: 'Удалить элемент?',
+            description: 'Это действие необратимо.',
+        });
+
+        if (confirmed) {
+            toastManager.notify({ type: 'success', title: 'Элемент удалён' });
+        } else {
+            toastManager.notify({ type: 'error', title: 'Удаление отменено' });
+        }
+    }, [showConfirmDialog]);
 
     // ─── Event bubbling demo ───────────────────────────────
     const [eventLog, setEventLog] = useState<LogEntry[]>([]);
@@ -67,6 +84,10 @@ export const Main: FC = () => {
 
             <Button variant="contained" sx={{ mr: 2 }} color="warning" onClick={() => setIsModalOpen(true)}>
                 My Modal
+            </Button>
+
+            <Button variant="contained" sx={{ mr: 2 }} color="error" onClick={handleDelete}>
+                Удалить
             </Button>
 
             <Modal
@@ -184,6 +205,13 @@ export const Main: FC = () => {
                     ))}
                 </Box>
             </Paper>
+
+            <ConfirmDialog
+                title={dialogState.title}
+                description={dialogState.description}
+                isOpen={dialogState.isOpen}
+                onResolve={handleResolve}
+            />
         </div>
     );
 };
