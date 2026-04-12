@@ -23,6 +23,9 @@ export const Header: FC = () => {
                     <Link href="/profile" sx={{ mx: 1 }}>
                         Профиль
                     </Link>
+                    <Link href="/portal-showcase" sx={{ mx: 1 }}>
+                        Порталы
+                    </Link>
 
                     {!accessToken && (
                         <Link href="/signUp" sx={{ mx: 1 }}>

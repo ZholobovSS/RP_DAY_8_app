@@ -8,6 +8,7 @@ import { SignOutPage } from '@/2-pages/SignOut';
 import { useContextAuthStrategy } from '@/6-shared/lib/useContextAuthStrategy';
 // import { ProtectionWrapper } from '@/6-shared/ui/ProtectionWrapper';
 import { SignInPage } from '@/2-pages/SignIn';
+import { PortalShowcasePage } from '@/2-pages/portal-showcase';
 import { withProtection } from '@zh2s/react-utils';
 
 const ProfilePageWithProtection = withProtection(ProfilePage, useContextAuthStrategy);
@@ -36,6 +37,10 @@ export const router = createBrowserRouter([
             {
                 path: 'signOut',
                 element: <SignOutPage />,
+            },
+            {
+                path: 'portal-showcase',
+                element: <PortalShowcasePage />,
             },
             {
                 path: '*',
